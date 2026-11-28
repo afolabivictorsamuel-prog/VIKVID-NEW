@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join VIKVID</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #09090f;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #a855f7;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: #151520;
+      border: 1px solid #29243b;
+      border-radius: 18px;
+      padding: 28px 22px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 15px;
+      border: 1px solid #393449;
+      border-radius: 10px;
+      background: #0d0d16;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #a855f7;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: #9228df;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active {
+      opacity: 0.8;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    a {
+      color: #bd75ff;
+      text-decoration: none;
+    }
+
+    #message {
+      margin-top: 15px;
+      text-align: center;
+      color: #c084fc;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="logo">VIKVID</div>
+    <p class="subtitle">Create. Connect. Share.</p>
+
+    <div class="card">
+      <h2>Create your account</h2>
+
+      <form id="signupForm">
+        <input
+          type="text"
+          id="name"
+          placeholder="Full name"
+          required
+        >
+
+        <input
+          type="email"
+          id="email"
+          placeholder="Email address"
+          required
+        >
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Create password"
+          minlength="8"
+          required
+        >
+
+        <input
+          type="password"
+          id="confirmPassword"
+          placeholder="Confirm password"
+          minlength="8"
+          required
+        >
+
+        <button type="submit">Create Account</button>
+        <p id="message"></p>
+      </form>
+
+      <div class="footer">
+        Already have an account?
+        <a href="signin.html">Sign in</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById("signupForm")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const password =
+          document.getElementById("password").value;
+
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+
+        const message =
+          document.getElementById("message");
+
+        if (password !== confirmPassword) {
+          message.textContent = "Passwords do not match.";
+          return;
+        }
+
+        message.textContent =
+          "Signup page ready. Account registration will be connected next.";
+      });
+  </script>
+</body>
+</html>
